@@ -59,6 +59,9 @@ from pipecat.utils.types import is_given as is_given
 # path of pipelines that never talk to OpenAI. At runtime both are structurally
 # dicts or strings, which is all the annotations need them to be.
 if TYPE_CHECKING:
+    from pipecat.processors.aggregators.llm_context_edit import LLMContextEdit
+
+if TYPE_CHECKING:
     from openai.types.chat import (
         ChatCompletionMessageParam,
         ChatCompletionToolChoiceOptionParam,
@@ -480,6 +483,14 @@ class LLMContext:
                 a modified list of messages to set in the context.
         """
         self.set_messages(transform(self._messages))
+
+    def apply_edit(self, edit: "LLMContextEdit"):
+        """Make an edit's removals and insertions in the context's messages.
+
+        Args:
+            edit: The edit to apply.
+        """
+        edit.apply(self._messages)
 
     def set_tools(
         self,
