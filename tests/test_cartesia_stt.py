@@ -159,6 +159,13 @@ async def test_cartesia_connect_websocket_url_omits_keyterm_for_non_ink_2_model(
 
 
 @pytest.mark.asyncio
+async def test_cartesia_connect_websocket_url_omits_language_when_none(monkeypatch):
+    websocket = await _connect(monkeypatch, settings=CartesiaSTTService.Settings(language=None))
+
+    assert "language" not in websocket.query
+
+
+@pytest.mark.asyncio
 async def test_cartesia_connect_websocket_url_includes_finalization_settings(monkeypatch):
     websocket = await _connect(
         monkeypatch,

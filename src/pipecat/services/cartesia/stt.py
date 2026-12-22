@@ -410,10 +410,13 @@ class CartesiaSTTService(WebsocketSTTService):
 
             params = [
                 ("model", self._settings.model),
-                ("language", self._settings.language),
                 ("encoding", self._encoding),
                 ("sample_rate", str(self.sample_rate)),
             ]
+            # A language of None leaves it to Cartesia's default rather than
+            # sending the literal string "None".
+            if is_given(self._settings.language) and self._settings.language is not None:
+                params.insert(1, ("language", self._settings.language))
             keyterms = _prepare_keyterms(self._settings.keyterm)
             if keyterms:
                 if str(self._settings.model).startswith(_KEYTERM_MODEL_PREFIXES):
